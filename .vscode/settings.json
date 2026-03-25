@@ -90,5 +90,6 @@
         "complex": "cpp",
         "queue": "cpp"
     },
-    "docwriter.style": "Doxygen"
+    "docwriter.style": "Doxygen",
+    "cmake.cmakePath": "cmake"
 }

@@ -79,7 +79,7 @@ $(WEB_DIR):
 	mkdir $@
 
 serve: all
-	python3 -m http.server -d $(WEB_DIR)
+	python -m http.server -d $(WEB_DIR)
 
 $(EXE): $(OBJS) $(WEB_DIR)
 	$(CXX) -o $@ $(OBJS) $(LDFLAGS)

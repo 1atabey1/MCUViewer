@@ -15,7 +15,7 @@
 #define TRACE_TIMEOUT_1				   0xD0
 #define TRACE_TIMEOUT_2				   0xE0
 #define TRACE_TIMEOUT_3				   0xF0
-#define TRACE_OP_IS_EXTENSION(c)	   ((c & 0x0b) == 0x08)
+#define TRACE_OP_IS_EXTENSION(c)	   ((c & 0x0F) == 0x08)
 
 TraceReader::TraceReader(spdlog::logger* logger) : logger(logger)
 {
@@ -168,11 +168,18 @@ TraceReader::TraceState TraceReader::updateTraceIdle(uint8_t c)
 		}
 	}
 	else if (TRACE_OP_IS_EXTENSION(c))
-		return TRACE_OP_GET_CONTINUATION(c) ? TRACE_STATE_SKIP_FRAME : TRACE_STATE_IDLE;
+	{
+		if (TRACE_OP_GET_CONTINUATION(c))
+		{
+			logger->debug("Extension packet with continuation 0x{:02X}, entering SKIP_FRAME", c);
+			return TRACE_STATE_SKIP_FRAME;
+		}
+		return TRACE_STATE_IDLE;
+	}
 	else if (TRACE_OP_IS_OVERFLOW(c))
-		logger->error("OVERFLOW OPTCODE {}", c);
+		logger->error("OVERFLOW OPTCODE 0x{:02X}", c);
 
-	logger->debug("Unknown optcode {}", c);
+	logger->debug("Unknown optcode 0x{:02X}", c);
 	traceIndicators.errorFramesTotal++;
 
 	return TRACE_STATE_IDLE;

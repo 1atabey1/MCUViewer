@@ -17,8 +17,8 @@ class TraceDataHandler : public DataHandlerBase
    public:
 	typedef struct
 	{
-		uint32_t coreFrequency = 160000;
-		uint32_t tracePrescaler = 10;
+		uint32_t coreFrequency = 275000;
+		uint32_t tracePrescaler = 274;
 		uint32_t maxPoints = 10000;
 		uint32_t maxViewportPointsPercent = 10;
 		int32_t triggerChannel = -1;

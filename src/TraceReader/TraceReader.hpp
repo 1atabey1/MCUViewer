@@ -80,9 +80,9 @@ class TraceReader
 
 	std::vector<uint8_t> timestampVec;
 
-	uint32_t coreFrequency = 160000;
-	uint32_t tracePrescaler = 10;
-	uint32_t traceTimeout = 2;
+	uint32_t coreFrequency = 550000;
+	uint32_t tracePrescaler = 274;
+	uint32_t traceTimeout = 20;
 	bool shouldReset = false;
 
 	std::atomic<bool> isRunning{false};

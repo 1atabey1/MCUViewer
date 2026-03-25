@@ -96,7 +96,7 @@ nfdresult_t AddFiltersToDialog(::IFileDialog* fileOpenDialog,
             : _specList(specList), index(0) {}
         ~COMDLG_FILTERSPEC_Guard() {
             for (--index; index != static_cast<nfdfiltersize_t>(-1); --index) {
-                NFDi_Free(const_cast<nfdnchar_t*>(_specList[index].pszSpec));
+                NFDi_Free(const_cast<wchar_t*>(_specList[index].pszSpec));
             }
             NFDi_Free(_specList);
         }
@@ -115,7 +115,7 @@ nfdresult_t AddFiltersToDialog(::IFileDialog* fileOpenDialog,
 
         for (; index != filterCount; ++index) {
             // set the friendly name of this filter
-            specList[index].pszName = filterList[index].name;
+            specList[index].pszName = static_cast<const wchar_t*>(filterList[index].name);
 
             // set the specification of this filter...
 

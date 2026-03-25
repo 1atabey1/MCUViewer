@@ -8,7 +8,7 @@
 
 StlinkTraceProbe::StlinkTraceProbe(spdlog::logger* logger) : logger(logger)
 {
-	init_chipids(const_cast<char*>("./chips"));
+	init_chipids(const_cast<char*>("C:/stuff/github/MCUViewer/third_party/stlink/chips"));
 }
 
 bool StlinkTraceProbe::stopTrace()
